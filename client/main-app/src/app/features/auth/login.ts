@@ -83,7 +83,7 @@ import { Icon } from '../../shared/icon';
           </form>
 
           <p class="auth-foot">New here? <a routerLink="/signup">Create an account</a></p>
-          <p class="auth-foot" style="margin-top: 8px"><a class="faint" routerLink="/admin/register">Register as an administrator</a></p>
+          <!-- <p class="auth-foot" style="margin-top: 8px"><a class="faint" routerLink="/admin/register">Register as an administrator</a></p> -->
         </div>
       </main>
     </div>
