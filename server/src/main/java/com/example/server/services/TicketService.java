@@ -153,7 +153,7 @@ public class TicketService {
 
         try{
             emailService.sendMail(
-                    "samajdarsoumyajeet0@gmail.com",
+                    owner.getEmail(),
                     ticketStatusUpdateDTO.getEmailSubject(),
                     owner.getUsername(),
                     ticketId,
