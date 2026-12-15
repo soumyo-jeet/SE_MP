@@ -41,7 +41,7 @@ interface NavItem {
             <app-avatar [name]="auth.displayName()" />
             <div class="me-text">
               <div class="me-name truncate">{{ auth.displayName() }}</div>
-              <div class="me-sub truncate" [attr.title]="auth.email()">{{ roleLabel() }} · {{ auth.email() }}</div>
+              <div class="me-sub truncate" [attr.title]="auth.name() || auth.displayName()">{{ roleLabel() }} · {{ auth.name() || auth.displayName() }}</div>
             </div>
           </div>
           <div class="side-actions">

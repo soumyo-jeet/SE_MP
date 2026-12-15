@@ -57,14 +57,11 @@ export class AuthService {
   readonly role = computed(() => this.session()?.role ?? null);
   readonly email = computed(() => this.session()?.email ?? '');
   readonly userId = computed(() => this.session()?.userId ?? null);
-  readonly name = computed(() => this.session()?.username ?? null);
-
-  /** A friendly short name derived from the email address. */
-  readonly displayName = computed(() => {
-    const local = this.email().split('@')[0] ?? '';
-    const words = local.split(/[._-]+/).filter(Boolean);
-    return this.name() || words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || 'there';
+  readonly name = computed(() => {
+    const username = this.session()?.username?.trim();
+    return username || null;
   });
+  readonly displayName = computed(() => this.name() || 'there');
 
   constructor() {
     const current = this.session();
@@ -107,7 +104,13 @@ export class AuthService {
 
   private start(response: LoginResponse, typedEmail: string): void {
     const email = decodeClaims(response.token)?.sub ?? typedEmail;
-    const session: Session = { token: response.token, userId: response.userId, role: response.role, email, username: response.username };
+    const session: Session = {
+      token: response.token,
+      userId: response.userId,
+      role: response.role,
+      email,
+      username: typeof response.username === 'string' ? response.username.trim() : '',
+    };
     this.session.set(session);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
@@ -149,7 +152,7 @@ export class AuthService {
         userId: s.userId as number,
         role: s.role as Role,
         email: typeof s.email === 'string' ? s.email : (decodeClaims(s.token as string)?.sub ?? ''),
-        username: s.username as string
+        username: typeof s.username === 'string' ? s.username.trim() : '',
       };
     } catch {
       return null;
