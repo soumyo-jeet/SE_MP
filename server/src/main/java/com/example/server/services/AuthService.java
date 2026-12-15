@@ -44,7 +44,7 @@ public class AuthService {
 
         String token = authUtil.generateAccessToken(userDetails);
 
-        return new LoginResponseDTO(token, userDetails.getId(), userDetails.getRole(), userDetails.getUsername());
+        return new LoginResponseDTO(token, userDetails.getId(), userDetails.getRole(), userDetails.getName());
     }
 
 

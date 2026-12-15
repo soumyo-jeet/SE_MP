@@ -21,6 +21,7 @@ public class UserDetailsImpl implements UserDetails {
     private String email;
     private String password;
     private Role role;
+    private String username;
 
 
     @Override
@@ -33,5 +34,9 @@ public class UserDetailsImpl implements UserDetails {
     @Override
     public String getUsername() {
         return this.email;
+    }
+
+    public String getName() {
+        return this.username;
     }
 }

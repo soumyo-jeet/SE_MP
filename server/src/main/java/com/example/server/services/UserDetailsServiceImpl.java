@@ -49,7 +49,8 @@ public class UserDetailsServiceImpl implements UserDetailsService {
                 user.getId(),
                 user.getEmail(),
                 user.getPassword(),
-                Role.USER
+                Role.USER,
+                user.getUsername()
         );
     }
 
@@ -58,7 +59,8 @@ public class UserDetailsServiceImpl implements UserDetailsService {
                 staff.getId(),
                 staff.getEmail(),
                 staff.getPassword(),
-                Role.STAFF
+                Role.STAFF,
+                staff.getUsername()
         );
     }
 
@@ -67,7 +69,8 @@ public class UserDetailsServiceImpl implements UserDetailsService {
                 admin.getId(),
                 admin.getEmail(),
                 admin.getPassword(),
-                Role.ADMIN
+                Role.ADMIN,
+                admin.getUsername()
         );
     }
 }
