@@ -124,6 +124,7 @@ export interface LoginResponse {
   token: string;
   userId: number;
   role: Role;
+  username: string;
 }
 
 export interface SignupRequest {

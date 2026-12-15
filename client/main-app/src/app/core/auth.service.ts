@@ -11,6 +11,7 @@ export interface Session {
   role: Role;
   /** Taken from the JWT `sub` claim. */
   email: string;
+  username: string;
 }
 
 const STORAGE_KEY = 'helpdesk.session';
@@ -56,11 +57,13 @@ export class AuthService {
   readonly role = computed(() => this.session()?.role ?? null);
   readonly email = computed(() => this.session()?.email ?? '');
   readonly userId = computed(() => this.session()?.userId ?? null);
+  readonly name = computed(() => this.session()?.username ?? null);
+
   /** A friendly short name derived from the email address. */
   readonly displayName = computed(() => {
     const local = this.email().split('@')[0] ?? '';
     const words = local.split(/[._-]+/).filter(Boolean);
-    return words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || 'there';
+    return this.name() || words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || 'there';
   });
 
   constructor() {
@@ -104,7 +107,7 @@ export class AuthService {
 
   private start(response: LoginResponse, typedEmail: string): void {
     const email = decodeClaims(response.token)?.sub ?? typedEmail;
-    const session: Session = { token: response.token, userId: response.userId, role: response.role, email };
+    const session: Session = { token: response.token, userId: response.userId, role: response.role, email, username: response.username };
     this.session.set(session);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
@@ -146,6 +149,7 @@ export class AuthService {
         userId: s.userId as number,
         role: s.role as Role,
         email: typeof s.email === 'string' ? s.email : (decodeClaims(s.token as string)?.sub ?? ''),
+        username: s.username as string
       };
     } catch {
       return null;
